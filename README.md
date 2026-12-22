@@ -58,6 +58,6 @@ demo/     Portfolio demos, one HTML file each, with a pretend server:
           index.html is the full one, mini.html is a short loop that plays by itself
 ```
 
-In the full demo you can switch between two people in the same room. YouTube needs a web address to play, so serve the folder instead of double-clicking the file: `npx serve demo`. Without YouTube it shows drawn sample videos.
+The full demo is a small pretend browser: create a room, then open its link in new tabs to join as up to six people. YouTube needs a web address to play, so serve the folder instead of double-clicking the file: `npx serve demo`. Without YouTube it shows drawn sample videos.
 
 WeTube is a personal project and is not affiliated with YouTube.

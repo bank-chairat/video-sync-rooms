@@ -24,8 +24,9 @@ small{font-size:13px;color:var(--mute)}
 .field,.btn{height:42px;border-radius:99px;display:flex;align-items:center;padding:0 20px;font-size:16px}.field{border:1px solid var(--line)}.btn{background:#F1F1EE;justify-content:center;margin-top:8px}
 .field::after{content:"";width:1px;height:18px;background:var(--ink);margin-left:2px}.field.idle::after{opacity:0}
 #room{display:grid;grid-template:44px 1fr/1fr 186px;gap:4px;padding:0 8px 8px}
-header{grid-column:1/3;display:flex;align-items:center;gap:10px;padding:0 6px}header .logo{font-size:22px}header time{margin-left:auto;font-size:16px}
-.sw{position:relative;display:flex;background:var(--wash);border-radius:99px;padding:3px}.sw span{width:58px;text-align:center;padding:3px 0;position:relative}.sw::before{content:"";position:absolute;width:58px;top:3px;bottom:3px;left:3px;border-radius:99px;background:#fff;transition:transform .35s}.sw.x::before{transform:translateX(58px)}
+#card{display:grid;place-content:center;text-align:center;font-size:26px}#card small{font-size:16px}
+header{grid-column:1/3;display:flex;align-items:center;gap:10px;padding:0 6px}header .logo{font-size:22px}
+
 canvas{width:434px;height:244px;border-radius:16px;display:block}
 .ctl{display:flex;align-items:center;gap:12px;height:40px;padding:0 10px}.ctl svg{width:15px;height:15px;fill:currentColor;flex:none}.ctl i{flex:1;height:1px;background:#D4D4D0;position:relative}.ctl i::before{content:"";position:absolute;left:0;top:0;height:1px;width:var(--p);background:var(--ink)}.ctl i::after{content:"";position:absolute;left:var(--p);top:-4px;width:9px;height:9px;margin-left:-4px;border-radius:50%;background:var(--ink)}
 .chat{border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-end;gap:9px;overflow:hidden}
@@ -39,9 +40,10 @@ canvas{width:434px;height:244px;border-radius:16px;display:block}
   <section id="home"><div class="logo"><i class="c1">W</i><i class="c2">e</i><u>Tube</u></div><p>Watch videos together, wherever you both are.</p>
     <div class="clocks"><div><b></b><small></small></div><hr><div><b></b><small></small></div></div>
     <div class="field"></div><div class="btn">Create a room</div></section>
-  <section id="room"><header><span class="logo"><i class="c1">W</i><i class="c2">e</i><u>Tube</u></span><div class="sw"><span>Bank</span><span>Xer</span></div><small></small><time></time></header>
+  <section id="room"><header><span class="logo"><i class="c1">W</i><i class="c2">e</i><u>Tube</u></span><small></small></header>
     <div><canvas width="868" height="488"></canvas><div class="ctl"><svg viewBox="0 0 16 16"><path/></svg><i></i><small></small></div></div>
     <div class="chat"></div></section>
+  <section id="card"><span>Xer’s screen</span><small>at the same moment</small></section>
   <div id="dot"></div>
 </div>
 <script>
@@ -175,21 +177,24 @@ const ease = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x);
 const between = (t, a, b) => ease((t - a) / (b - a));
 
 /* the whole story in seconds: type a name, make a room, press play, look at it as Xer, start over */
-const LOOP = 17, IN = 3.6, PLAY = 7.4, SWAP = 10.2, OUT = 16.4;
-const SAY = [[4.6, 'Xer', 'made tea, ready?'], [6, 'Bank', 'yes, press play'], [12.6, 'Xer', 'look at the moon!']];
-const PATH = [[0, 420, 300], [1.9, 420, 300], [2.7, 322, 306], [IN, 322, 306], [6.4, 60, 270], [7.2, 26, 311], [8.6, 26, 311], [9.8, 178, 22], [11, 178, 22], [12.2, 300, 200], [LOOP, 420, 300]]; // where the pointer goes
-const CLICKS = [3, PLAY, SWAP];
+const LOOP = 18.4, IN = 3.6, PLAY = 7.4, SWAP = 11, OUT = 17.8; // SWAP: the middle of the fade from Bank's page to Xer's
+const SAY = [[4.6, 'Xer', 'made tea, ready?'], [6, 'Bank', 'yes, press play'], [13.6, 'Xer', 'look at the moon!']];
+const PATH = [[0, 420, 300], [1.9, 420, 300], [2.7, 322, 306], [IN, 322, 306], [6.4, 60, 270], [7.2, 26, 311], [8.6, 26, 311], [9.6, 300, 220], [LOOP, 300, 220]]; // where the pointer goes
+const CLICKS = [3, PLAY];
 const chat = $('.chat');
 chat.innerHTML = SAY.map(m => `<div><small></small><span>${m[2]}</span></div>`).join('');
 
 function draw(t) {
   const xer = t >= SWAP; // one page fades out before the other fades in
   home.style.opacity = t < 9 ? 1 - between(t, IN - .4, IN - .15) : between(t, OUT + .3, OUT + .6);
-  room.style.opacity = between(t, IN - .15, IN + .15) * (1 - between(t, OUT, OUT + .3));
+  const card = between(t, SWAP - .75, SWAP - .45) * (1 - between(t, SWAP + .6, SWAP + .9));
+  $('#card').style.opacity = card;
+  room.style.opacity = between(t, IN - .15, IN + .15) * (1 - between(t, OUT, OUT + .3)) * (1 - between(t, SWAP - 1.1, SWAP - .75) + between(t, SWAP + .9, SWAP + 1.3));
   document.querySelectorAll('.clocks div').forEach((d, i) => { put(d.firstChild, time(CITY[i][1])); put(d.lastChild, CITY[i][0] + ', ' + time(CITY[i][1], { weekday: 'long' })); });
   put($('.field'), 'Bank'.slice(0, t > OUT ? 0 : Math.max(0, Math.floor((t - .8) / .22) + 1))); $('.field').classList.toggle('idle', t % 1 > .5 && t > 1.8);
   $('.btn').style.background = t > 2.95 && t < 3.2 ? '#E0E0DB' : '';
-  $('.sw').classList.toggle('x', xer); put($('header small'), CITY[+xer][0]); put($('header time'), time(CITY[+xer][1]));
+  const both = t >= 4.4;
+  put($('header small'), xer ? 'You and Bank' : both ? 'You and Xer' : 'Only you so far');
   const at = 38 + Math.max(0, t - PLAY), playing = t >= PLAY;
   scenes.train(c, 868, 488, at);
   $('.ctl path').setAttribute('d', playing ? 'M3.500 2.500h3v11h-3zM9.500 2.500h3v11h-3z' : 'M4 2.500v11l9-5.500z');
@@ -197,9 +202,10 @@ function draw(t) {
   SAY.forEach(([when, who], i) => { const el = chat.children[i], me = who === (xer ? 'Xer' : 'Bank'); el.className = (me ? 'me' : '') + (t < when ? ' no' : ''); el.style.display = t < when - .05 ? 'none' : ''; put(el.firstChild, me ? 'You' : who); });
   const k = Math.max(1, PATH.findIndex(p => p[0] > t)), [t0, x0, y0] = PATH[k - 1], [t1, x1, y1] = PATH[k], e = between(t, t0, t1);
   const press = CLICKS.reduce((m, q) => Math.max(m, 1 - Math.abs(t - q) / .18), 0);
+  dot.style.opacity = t > SWAP - 1.1 && t < LOOP - .3 ? 0 : 1; // the pointer is Bank's
   dot.style.transform = `translate(${x0 + (x1 - x0) * e}px,${y0 + (y1 - y0) * e}px) scale(${1 - .35 * press})`;
 }
-if (matchMedia('(prefers-reduced-motion:reduce)').matches) { dot.hidden = true; dot.style.display = 'none'; draw(13.5); }
+if (matchMedia('(prefers-reduced-motion:reduce)').matches) { dot.hidden = true; dot.style.display = 'none'; draw(14.5); }
 else { const from = performance.now(); (function loop(now) { draw((Math.max(0, now - from) / 1000) % LOOP); requestAnimationFrame(loop); })(from); }
 window.preview = draw; // lets a still be drawn at any second
 }
