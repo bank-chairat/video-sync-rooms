@@ -138,7 +138,7 @@ const Room = ({ roomId, userId, username, onRejected }) => {
         <Link to="/" className="mr-1.5 text-lg"><Logo /></Link>
         <p role="status" className="min-w-0 flex-1 truncate text-mute">{dragging ? 'Let go to add it to the queue' : note || (others.length ? `with ${others.join(', ')}` : 'Only you so far')}</p>
         {showLink ? (
-          <input readOnly autoFocus aria-label="Invite link" className="mr-1 w-52 min-w-0 rounded-full border border-line px-4 py-1.5 font-mono text-xs outline-none" value={inviteLink(roomId)} onFocus={(e) => e.target.select()} onBlur={() => setShowLink(false)} />
+          <input readOnly autoFocus aria-label="Invite link" className="mr-1 w-52 min-w-0 rounded-full border border-line px-4 py-1.5 tabular-nums text-xs outline-none" value={inviteLink(roomId)} onFocus={(e) => e.target.select()} onBlur={() => setShowLink(false)} />
         ) : (
           <button onClick={handleCopy} className="chip mr-1">
             {copied ? 'Link copied' : 'Copy invite link'}

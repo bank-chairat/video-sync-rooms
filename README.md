@@ -54,9 +54,10 @@ The server keeps what each room is playing and since when. Every play, pause, se
 ```
 client/   React app
 server/   Express API, Socket.IO, database code
-demo/     Portfolio demo in one HTML file: two viewers side by side, with a pretend server
+demo/     Portfolio demos, one HTML file each, with a pretend server:
+          index.html is the full one, mini.html is a short loop that plays by itself
 ```
 
-The demo is an earlier version of the design. YouTube needs a web address to play, so serve the file instead of double-clicking it: `npx serve demo`.
+In the full demo you can switch between two people in the same room. YouTube needs a web address to play, so serve the folder instead of double-clicking the file: `npx serve demo`. Without YouTube it shows drawn sample videos.
 
 WeTube is a personal project and is not affiliated with YouTube.

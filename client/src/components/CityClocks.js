@@ -36,7 +36,7 @@ const CityClocks = () => {
       onClick={() => setOpen(open === i ? null : i)}
       className={`group min-w-0 rounded-2xl ${i ? 'text-right' : 'text-left'}`}
     >
-      <span className="block whitespace-nowrap font-mono text-2xl sm:text-3xl">{timeIn(timeZone)}</span>
+      <span className="block whitespace-nowrap tabular-nums text-2xl sm:text-3xl">{timeIn(timeZone)}</span>
       <span className={`mt-1 block text-sm group-hover:text-ink ${open === i ? 'text-ink' : 'text-mute'}`}>
         {name}, <span className="sm:hidden">{format(now, { weekday: 'short', timeZone })}</span>
         <span className="hidden sm:inline">{format(now, { weekday: 'long', timeZone })}</span>

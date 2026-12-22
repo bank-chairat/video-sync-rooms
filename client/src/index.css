@@ -1,5 +1,4 @@
-@import '@fontsource/ibm-plex-sans/400.css';
-@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/m-plus-rounded-1c/latin-400.css';
 @import '@fontsource/caveat/latin-400.css';
 @import '@fontsource/m-plus-rounded-1c/latin-300.css';
 
@@ -10,6 +9,7 @@
 @layer base {
   /* one weight and hairlines everywhere, including browser defaults */
   *, *::before, *::after { font-weight: 400 !important; }
+  .font-tube { font-weight: 300 !important; } /* the logo is the one lighter place */
   :focus-visible { outline: 1px solid #A9A9A4; outline-offset: 1px; }
   input:focus-visible { outline: 0; }
   body {

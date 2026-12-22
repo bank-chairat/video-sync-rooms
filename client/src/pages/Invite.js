@@ -50,7 +50,7 @@ const Invite = ({ roomId, onJoined }) => {
         <h1 className="text-3xl font-normal tracking-tight">{missing ? 'This room doesn’t exist' : 'The room didn’t open'}</h1>
         <p className="mt-3 text-mute">
           {missing
-            ? <>Nothing was found for <span className="font-mono text-ink break-all">{roomId}</span>. Ask your friend to copy the invite link again, or start a room of your own.</>
+            ? <>Nothing was found for <span className="tabular-nums text-ink break-all">{roomId}</span>. Ask your friend to copy the invite link again, or start a room of your own.</>
             : problem.message}
         </p>
         <Link to="/" className="btn mt-8">{missing ? 'Create a room' : 'Back to the start'}</Link>

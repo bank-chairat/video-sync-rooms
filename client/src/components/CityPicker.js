@@ -88,7 +88,7 @@ const CityPicker = ({ anchor, right, current, timeIn, onPick, onClose }) => {
             onClick={() => pick(city)}
           >
             <span className="min-w-0 truncate">{city.name}<span className="ml-2 text-mute">{city.place !== city.name && city.place}</span></span>
-            <span className="ml-auto flex-none font-mono text-[13px] text-mute">{timeIn(city.timeZone)}</span>
+            <span className="ml-auto flex-none tabular-nums text-[13px] text-mute">{timeIn(city.timeZone)}</span>
           </button>
         ))}
         {!cities.length && <p className="px-4 py-1.5 text-sm text-mute">No city by that name. Try a bigger one nearby.</p>}
