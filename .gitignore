@@ -1,0 +1,9 @@
+/client/.env
+/server/.env
+/server/node_modules/
+/client/node_modules/
+.env
+.env.*
+node_modules/
+build/
+.DS_Store

@@ -1,0 +1,96 @@
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/caveat/latin-400.css';
+@import '@fontsource/m-plus-rounded-1c/latin-300.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* one weight and hairlines everywhere, including browser defaults */
+  *, *::before, *::after { font-weight: 400 !important; }
+  :focus-visible { outline: 1px solid #A9A9A4; outline-offset: 1px; }
+  input:focus-visible { outline: 0; }
+  body {
+    @apply m-0 bg-white font-sans text-ink antialiased;
+  }
+}
+
+@layer components {
+  /* the side panel takes the width a 16:9 video leaves over, within limits */
+  .room-grid {
+    display: grid;
+    gap: 4px;
+    padding: 0 6px 6px;
+    grid-template-columns: minmax(0, 1fr) max(26%, 15.5rem, min(42%, 100vw - (100vh - 5.5rem) * 16 / 9));
+  }
+  .room-grid.room-wide { grid-template-columns: minmax(0, 1fr); }
+  .room-video { flex: 1; min-height: 0; }
+  .room-side { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); gap: 4px; min-width: 0; min-height: 0; }
+  .room-side.room-both { grid-template-rows: 40% minmax(0, 1fr); }
+  @media (max-width: 559px) {
+    .room-grid, .room-grid.room-wide { grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); }
+    .room-video { flex: none; height: max(56.25vw - 7px, 200px); }
+  }
+  /* start and invite pages: always exactly one screen, the space between things gives way first */
+  .page {
+    --gap: clamp(8px, 5.5vh, 40px);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    padding: clamp(8px, 3vh, 32px) 1.5rem;
+  }
+  .page main { margin: auto; width: 100%; max-width: 28rem; }
+  .page .gap { margin-block: var(--gap); }
+  .page h1 { line-height: 1.15; }
+  @media (max-height: 460px) {
+    .page .field, .page .btn { padding-block: 0.4rem; }
+    .page .btn { margin-top: 0.5rem; }
+  }
+  /* smaller than any real phone or window: scrolling beats losing the button */
+  @media (max-height: 330px) { .page { overflow-y: auto; } }
+  .field {
+    @apply w-full rounded-full border border-line bg-white px-5 py-2.5 text-base text-ink outline-none placeholder:text-mute focus:border-[#C4C4BF];
+  }
+  .btn {
+    @apply flex w-full items-center justify-center rounded-full bg-soft px-5 py-2.5 text-base text-ink hover:bg-softer disabled:opacity-50;
+  }
+  /* small button inside a text box */
+  .chip-in {
+    @apply m-1 flex flex-none items-center whitespace-nowrap rounded-full bg-white px-3 text-[13px] hover:bg-softer;
+  }
+  /* small button */
+  .chip {
+    @apply flex items-center whitespace-nowrap rounded-full bg-soft px-4 py-1.5 text-sm hover:bg-softer;
+  }
+  .card {
+    @apply min-h-0 min-w-0 overflow-hidden rounded-2xl border border-line;
+  }
+  .link {
+    @apply underline underline-offset-4 hover:text-black;
+  }
+}
+
+/* the logo fades through color pairs, one color per person; 2.5s each */
+@keyframes logo-one {
+  0%, 100%, 10.00% { color: #4F7CAC; }
+  16.67%, 26.67% { color: #34507A; }
+  33.33%, 43.33% { color: #2F7F86; }
+  50.00%, 60.00% { color: #7A6BB0; }
+  66.67%, 76.67% { color: #3E4C7E; }
+  83.33%, 93.33% { color: #5E6AB8; }
+}
+@keyframes logo-two {
+  0%, 100%, 10.00% { color: #C9784E; }
+  16.67%, 26.67% { color: #D9A441; }
+  33.33%, 43.33% { color: #D9826B; }
+  50.00%, 60.00% { color: #D9A441; }
+  66.67%, 76.67% { color: #E08E79; }
+  83.33%, 93.33% { color: #4FA392; }
+}
+.logo-one { color: #4F7CAC; animation: logo-one 15s ease-in-out infinite; }
+.logo-two { color: #C9784E; animation: logo-two 15s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .logo-one, .logo-two { animation: none; } }
